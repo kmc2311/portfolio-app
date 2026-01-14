@@ -1,0 +1,268 @@
+/* =====================
+   全体リセット
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================
+   Theme (CSS Variables)
+===================== */
+/* Light (デフォルト) */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+
+  --panel: #ffffff;     /* ロゴ枠・スライド枠の面 */
+  --panel-2: #f3f7f6;   /* うっすら面を変えたい時 */
+
+  --accent: #00e0b8;    /* エメラルド */
+  --accent-2: #00b89a;  /* hover */
+  --nav-text: #0b0f0e;  /* ボタン文字 */
+
+  --border: 2px solid var(--accent);
+  --dash: 2px dashed var(--accent);
+}
+
+/* Dark */
+body[data-theme="dark"] {
+  --bg: #0b0f0e;
+  --text: #e5fff6;
+
+  --panel: #1a1f1e;
+  --panel-2: #121817;
+
+  --accent: #00e0b8;
+  --accent-2: #00b89a;
+  --nav-text: #0b0f0e;
+
+  --border: 2px solid var(--accent);
+  --dash: 2px dashed var(--accent);
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Orbitron", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =====================
+   漫画トーン風 背景ドット
+   右上 → 左下
+===================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;          /* コンテンツの背面 */
+  pointer-events: none; /* クリック邪魔しない */
+
+  /* ドット（網点） */
+  background-image: radial-gradient(
+    circle,
+    var(--accent) 1px,
+    transparent 1.6px
+  );
+  background-size: 10px 10px;
+
+  /* 右上 → 左下にフェード */
+  -webkit-mask-image: linear-gradient(
+    135deg,
+    #000 0%,
+    #000 30%,
+    transparent 70%
+  );
+  mask-image: linear-gradient(
+    135deg,
+    #000 0%,
+    #000 30%,
+    transparent 70%
+  );
+
+  opacity: 0.18;
+}
+
+
+/* =====================
+   ファーストビュー
+===================== */
+.hero {
+  display: flex;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* 左エリア */
+.hero-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* ロゴ枠（仮） */
+.portfolio-logo {
+  width: 320px;
+  height: 120px;
+  background-color: var(--panel);
+  border: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* 見出し */
+.hero-title {
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+/* スライドショー枠 */
+.slideshow-frame {
+  width: 100%;
+  max-width: 700px;
+  aspect-ratio: 16 / 9;
+  border: var(--dash);
+  background-color: var(--panel-2);
+}
+
+/* =====================
+   右ナビ
+===================== */
+.hero-nav {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.nav-main {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px; /* ← テーマ切替との距離 */
+}
+
+.nav-button {
+  width: 100%;
+  padding: 18px 0;
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--nav-text);
+  background-color: var(--accent);
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-button:hover {
+  background-color: var(--accent-2);
+  transform: translateX(-6px);
+}
+
+/* =====================
+   テーマ切替ボタン（控えめ）
+===================== */
+.theme-toggle {
+  width: 140px;
+  padding: 10px 0;
+  font-size: 14px;
+  letter-spacing: 3px;
+
+  background-color: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent);
+  color: var(--nav-text);
+}
+
+/* =====================
+   共通ヘッダー（横並びナビ）
+===================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+body[data-theme="dark"] .site-header {
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.site-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  text-decoration: none;
+  color: var(--text);
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-right: 12px;
+}
+
+.top-nav {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+}
+
+.top-nav-link {
+  display: inline-block;
+  padding: 14px 0;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 14px;   /* ← ここを追加 or 変更 */
+  width: 150px;          /* ← 全ボタン共通の幅 */
+  text-align: center;    /* 念のため中央寄せ */
+
+  color: var(--nav-text);
+  background: var(--accent);
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.top-nav-link:hover {
+  background: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+.top-nav-link.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ヘッダー内の theme ボタンは右寄せで小さめ（今のデザイン活かす） */
+.site-header .theme-toggle {
+  width: 110px;
+  padding: 8px 0;
+  font-size: 12px;
+}

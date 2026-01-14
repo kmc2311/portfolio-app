@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Error</title>
+</head>
+<body>
+  <h1>エラーが発生しました</h1>
+  <p><%= message %></p>
+
+  <% if (error && error.status) { %>
+    <p>Status: <%= error.status %></p>
+  <% } %>
+
+  <% if (error && error.stack) { %>
+    <pre><%= error.stack %></pre>
+  <% } %>
+</body>
+</html>

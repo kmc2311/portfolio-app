@@ -1,0 +1,14 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/">PORTFOLIO</a>
+
+    <nav class="top-nav">
+      <a class="top-nav-link <%= active === 'work' ? 'is-active' : '' %>" href="/work">WORK</a>
+      <a class="top-nav-link <%= active === 'profile' ? 'is-active' : '' %>" href="/profile">PROFILE</a>
+      <a class="top-nav-link <%= active === 'contact' ? 'is-active' : '' %>" href="/contact">CONTACT</a>
+      <a class="top-nav-link <%= active === 'edit' ? 'is-active' : '' %>" href="/edit">EDIT</a>
+    </nav>
+
+    <button type="button" id="themeToggle" class="theme-toggle">DARK</button>
+  </div>
+</header>
