@@ -1,4 +1,9 @@
-require("dotenv").config();
+// app.js（Vercel対応：editRouterのexport形式＆listenガード版）
+
+// ✅ Vercel本番では .env を読まないので、ローカルだけ dotenv を読む
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config();
+}
 
 const express = require("express");
 const path = require("path");
@@ -7,12 +12,14 @@ const logger = require("morgan");
 const session = require("express-session");
 const expressLayouts = require("express-ejs-layouts");
 
-const indexRouter = require("./routes/index");      // turn1file2 相当
-const pagesRouter = require("./routes/pages");      // turn1file3 相当
-const adminRouter = require("./routes/adminRouter");// turn1file0 相当
+const indexRouter = require("./routes/index");
+const pagesRouter = require("./routes/pages");
+const adminRouter = require("./routes/adminRouter");
+
+// ✅ editRouter.js が { router, upload } を export している前提
 const { router: editRouter } = require("./routes/editRouter");
-  // turn1file1 相当
-const workRouter = require("./routes/workRouter");  // turn1file4 相当
+
+const workRouter = require("./routes/workRouter");
 const contactRouter = require("./routes/contactRouter");
 
 const app = express();
@@ -43,10 +50,13 @@ app.use(express.static(path.join(__dirname, "public")));
 
 /* ========= Routes ========= */
 app.use("/", indexRouter);
-app.use("/", pagesRouter);       // /work /profile /contact /edit (※/editは後でeditRouterで上書き推奨)
-app.use("/admin", adminRouter);  // /admin/login
-app.use("/edit", editRouter);    // GET /edit （ログイン必須）  :contentReference[oaicite:1]{index=1}
-app.use("/work", workRouter);    // POST /work（ログイン必須＋画像アップロード） :contentReference[oaicite:2]{index=2}
+
+// ✅ /edit は pagesRouter より先にマウント（同名ルート競合を避ける）
+app.use("/edit", editRouter);
+
+app.use("/", pagesRouter); // /work /profile /contact など（GET）
+app.use("/admin", adminRouter);
+app.use("/work", workRouter); // POST /work（画像アップロード）
 app.use("/contact", contactRouter);
 
 /* ========= 404 ========= */
@@ -58,7 +68,7 @@ app.use((req, res) => {
   });
 });
 
-/* ========= Server Start (bin/www が無いのでここで listen) ========= */
+/* ========= listen ガード（ローカルだけ起動） ========= */
 const port = process.env.PORT || 3000;
 
 if (require.main === module) {
@@ -67,4 +77,5 @@ if (require.main === module) {
   });
 }
 
+// ✅ Vercel（api/index.js）から require して使えるように export
 module.exports = app;
