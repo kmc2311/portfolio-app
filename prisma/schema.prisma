@@ -6,3 +6,15 @@ datasource db {
   url       = env("POSTGRES_PRISMA_URL")
   directUrl = env("POSTGRES_URL_NON_POOLING")
 }
+model Work {
+  id           Int      @id @default(autoincrement())
+  title        String
+  subtitle     String?  @default("")
+  description  String?  @default("")
+  linkUrl      String?  @default("")
+  date         String?  @default("")
+  tools        String?  @default("")
+  tag          String   @default("")
+  thumbnailUrl String?  @default("")
+  createdAt    DateTime @default(now())
+}

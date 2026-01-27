@@ -1,41 +1,21 @@
+// routes/workRouter.js（Vercel対応：DB保存版 / works.json廃止）
 const express = require("express");
 const requireAdmin = require("../middlewares/requireAdmin");
-const fs = require("fs");
-const path = require("path");
+const prisma = require("../lib/prisma");
 
-const { upload } = require("./editRouter"); // ★ Cloudinary upload を使う
+// Cloudinary upload（editRouter が { router, upload } を export している前提）
+const { upload } = require("./editRouter");
 
 const router = express.Router();
 
 /* =====================
-   JSON utility
-===================== */
-const DATA_DIR = path.join(__dirname, "../data");
-const DATA_PATH = path.join(DATA_DIR, "works.json");
-
-function ensureDataFile() {
-  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (!fs.existsSync(DATA_PATH)) fs.writeFileSync(DATA_PATH, "[]", "utf-8");
-}
-
-function readWorks() {
-  ensureDataFile();
-  return JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
-}
-
-function writeWorks(works) {
-  ensureDataFile();
-  fs.writeFileSync(DATA_PATH, JSON.stringify(works, null, 2), "utf-8");
-}
-
-/* =====================
-   POST /work（Cloudinary）
+   POST /work（Cloudinary → Prisma保存）
 ===================== */
 router.post(
   "/",
   requireAdmin,
-  upload.single("image"), // ★ Cloudinary
-  (req, res) => {
+  upload.single("image"),
+  async (req, res) => {
     try {
       const {
         title = "",
@@ -47,25 +27,22 @@ router.post(
         tag = "",
       } = req.body;
 
-      // ★ Cloudinary の URL
-      const thumbnailPath = req.file ? req.file.path : null;
+      // Cloudinary のURL（multer-storage-cloudinary は req.file.path にURLが入る）
+      const thumbnailUrl = req.file ? req.file.path : "";
 
-      const works = readWorks();
-
-      works.unshift({
-        id: Date.now(),
-        title,
-        subtitle,
-        description,
-        linkUrl,
-        date,
-        tools,
-        tag,
-        thumbnailPath, // ← URLが入る
-        createdAt: new Date().toISOString(),
+      await prisma.work.create({
+        data: {
+          title,
+          subtitle,
+          description,
+          linkUrl,
+          date,
+          tools,
+          tag,
+          thumbnailUrl,
+        },
       });
 
-      writeWorks(works);
       return res.redirect("/work");
     } catch (err) {
       console.error("❌ work save error:", err);
