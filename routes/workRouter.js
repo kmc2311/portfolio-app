@@ -1,27 +1,21 @@
 const express = require("express");
 const requireAdmin = require("../middlewares/requireAdmin");
-const multer = require("multer");
-const path = require("path");
 const fs = require("fs");
+const path = require("path");
+
+const { upload } = require("./editRouter"); // ★ Cloudinary upload を使う
 
 const router = express.Router();
 
 /* =====================
-   保存先（JSON）
+   JSON utility
 ===================== */
 const DATA_DIR = path.join(__dirname, "../data");
 const DATA_PATH = path.join(DATA_DIR, "works.json");
 
-/* =====================
-   utility
-===================== */
 function ensureDataFile() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-  if (!fs.existsSync(DATA_PATH)) {
-    fs.writeFileSync(DATA_PATH, "[]", "utf-8");
-  }
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (!fs.existsSync(DATA_PATH)) fs.writeFileSync(DATA_PATH, "[]", "utf-8");
 }
 
 function readWorks() {
@@ -35,50 +29,26 @@ function writeWorks(works) {
 }
 
 /* =====================
-   multer 設定
-===================== */
-const storage = multer.diskStorage({
-  destination: (req, file, cb) =>
-    cb(null, path.join(__dirname, "../public/uploads")),
-  filename: (req, file, cb) => {
-    const unique = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    cb(null, unique + path.extname(file.originalname));
-  },
-});
-
-const upload = multer({
-  storage,
-  limits: { fileSize: 20 * 1024 * 1024 },
-  fileFilter: (req, file, cb) => {
-    if (!file.mimetype.startsWith("image/")) {
-      return cb(new Error("画像ファイルのみアップロードできます"));
-    }
-    cb(null, true);
-  },
-});
-
-/* =====================
-   POST /work
-   ※ multer → requireAdmin の順
+   POST /work（Cloudinary）
 ===================== */
 router.post(
   "/",
-  upload.single("image"),
   requireAdmin,
+  upload.single("image"), // ★ Cloudinary
   (req, res) => {
     try {
-      // 新旧フォーム吸収
-      const title = req.body.title || "";
-      const subtitle = req.body.subtitle || "";
-      const description = req.body.description || req.body.desc || "";
-      const linkUrl = req.body.linkUrl || req.body.url || "";
-      const date = req.body.date || "";
-      const tools = req.body.tools || "";
-      const tag = req.body.tag || "";
+      const {
+        title = "",
+        subtitle = "",
+        description = "",
+        linkUrl = "",
+        date = "",
+        tools = "",
+        tag = "",
+      } = req.body;
 
-      const thumbnailPath = req.file
-        ? `/uploads/${req.file.filename}`
-        : null;
+      // ★ Cloudinary の URL
+      const thumbnailPath = req.file ? req.file.path : null;
 
       const works = readWorks();
 
@@ -91,13 +61,11 @@ router.post(
         date,
         tools,
         tag,
-        thumbnailPath,
+        thumbnailPath, // ← URLが入る
         createdAt: new Date().toISOString(),
       });
 
       writeWorks(works);
-
-      console.log("✅ work saved. count =", works.length);
       return res.redirect("/work");
     } catch (err) {
       console.error("❌ work save error:", err);
