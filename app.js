@@ -10,7 +10,8 @@ const expressLayouts = require("express-ejs-layouts");
 const indexRouter = require("./routes/index");      // turn1file2 相当
 const pagesRouter = require("./routes/pages");      // turn1file3 相当
 const adminRouter = require("./routes/adminRouter");// turn1file0 相当
-const editRouter = require("./routes/editRouter");  // turn1file1 相当
+const { router: editRouter } = require("./routes/editRouter");
+  // turn1file1 相当
 const workRouter = require("./routes/workRouter");  // turn1file4 相当
 const contactRouter = require("./routes/contactRouter");
 
@@ -59,6 +60,11 @@ app.use((req, res) => {
 
 /* ========= Server Start (bin/www が無いのでここで listen) ========= */
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Server running on http://localhost:${port}`);
-});
+
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Server running on http://localhost:${port}`);
+  });
+}
+
+module.exports = app;
