@@ -2,16 +2,147 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <title>Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title><%= typeof title !== "undefined" ? title : "Portfolio" %></title>
+
+  <!-- Google Fonts（Orbitron） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- ===== 初回判定（ローディング用 / チラ見え防止）===== -->
+  <script>
+    (function () {
+      try {
+        const key = "hasVisited";
+        const v = sessionStorage.getItem(key);
+        document.documentElement.classList.add(v ? "has-visited" : "first-visit");
+      } catch (e) {
+        document.documentElement.classList.add("has-visited");
+      }
+    })();
+  </script>
+
+  <!-- ===== テーマ初期判定 ===== -->
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- CSS -->
   <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
-<body>
-  <% if (!isHome) { %>
-    <%- include("partials/header", { active: active }) %>
-  <% } %>
 
-  <%- body %>
+<body class="<%= (typeof isHome !== 'undefined' && isHome) ? 'is-home' : '' %>">
+  <%
+    const _isHome  = (typeof isHome  !== "undefined") ? isHome  : false;
+    const _active  = (typeof active  !== "undefined") ? active  : "";
+  %>
 
-  <script src="/javascripts/main.js"></script>
+  <!-- Header -->
+  <%- include("partials/header", { active: _active }) %>
+
+  <!-- Page body -->
+  <main id="swup" class="main transition-main">
+    <%- body %>
+  </main>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay" class="loadingOverlay is-active" aria-hidden="true">
+    <div class="loadingBox" role="status" aria-live="polite">
+
+      <div class="battery" aria-hidden="true">
+        <div class="battery-cap"></div>
+        <div class="battery-body">
+          <div class="battery-fill"></div>
+          <div class="battery-bolts">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="batteryPercent">
+        <span id="batteryPercentValue">0</span>%
+      </p>
+
+      <p class="loadingText">CHARGING...</p>
+      <p class="loadingSub">Please wait</p>
+    </div>
+  </div>
+
+  <!-- Mobile quick nav -->
+  <button class="mnav-btn" id="mNavBtn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="mnav" id="mNav" aria-hidden="true">
+    <div class="mnav-panel">
+      <!-- ★ onepage(#xxx)ではなく、正しいページURLへ -->
+      <a href="/" class="mnav-link">HOME</a>
+      <a href="/work" class="mnav-link">WORK</a>
+      <a href="/profile" class="mnav-link">PROFILE</a>
+      <a href="/contact" class="mnav-link">CONTACT</a>
+    </div>
+  </div>
+
+  <!-- =====================
+       WORK MODAL（ここに1個だけ）
+  ====================== -->
+  <div class="w2-modal" id="workModal" aria-hidden="true">
+    <div class="w2-modal-backdrop js-workClose"></div>
+
+    <div class="w2-window reveal-card" role="dialog" aria-modal="true">
+      <div class="w2-window-bar">
+        <div class="w2-window-title" id="wmTitle">WORK</div>
+        <button type="button" class="w2-window-close js-workClose" aria-label="close">✕</button>
+      </div>
+
+      <div class="w2-window-body">
+        <div class="w2-window-media">
+          <img id="wmImg" alt="" style="display:none;">
+        </div>
+
+        <div class="w2-gallery" id="wmGallery" aria-label="gallery"></div>
+
+        <div class="w2-window-meta">
+          <h2 class="w2-window-h" id="wmH">WORK</h2>
+          <p class="w2-window-sub" id="wmSub"></p>
+
+          <div class="w2-window-badges">
+            <span class="w2-badge" id="wmTag" style="display:none;"></span>
+            <span class="w2-badge" id="wmTools" style="display:none;"></span>
+            <span class="w2-badge" id="wmDate" style="display:none;"></span>
+          </div>
+
+          <p class="w2-window-desc" id="wmDesc"></p>
+
+          <div class="w2-window-actions">
+            <a class="w2-cta" id="wmLink" href="#" target="_blank" rel="noopener" style="display:none;">OPEN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="/javascripts/main.js" defer></script>
+  <script src="/javascripts/loading.js" defer></script>
+
+  <!-- swup -->
+  <script src="https://unpkg.com/swup@4"></script>
+  <script src="/javascripts/pageTransition.js" defer></script>
+
 </body>
 </html>

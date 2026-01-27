@@ -1,0 +1,86 @@
+<section class="works2-page js-page" data-page="work">
+
+  <!-- ================= HERO ================= -->
+  <header class="w2-hero">
+    <div class="w2-hero-left">
+      <p class="w2-kicker reveal-text">yattekitakoto</p>
+      <h1 class="w2-title reveal-text">WORKS</h1>
+      <div class="w2-barcode reveal-text"></div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENT ================= -->
+  <div class="w2-wrap">
+
+    <!-- ===== filter ===== -->
+    <section class="w2-filter reveal-card">
+
+      <!-- 件数表示（復活） -->
+      <div class="w2-filter-meta" style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <div class="w2-filter-current" style="font-weight:700;">
+          <%= current ? current : "ALL" %>
+        </div>
+
+        <div class="w2-filter-count" style="opacity:.7;">
+          表示中：<%= (typeof currentCount !== "undefined" ? currentCount : (filteredWorks || []).length) %> 件
+          <% if (!current) { %>
+            （全 <%= (typeof totalCount !== "undefined" ? totalCount : (filteredWorks || []).length) %> 件）
+          <% } %>
+        </div>
+      </div>
+
+      <nav class="w2-pills">
+        <a href="/work" class="w2-pill reveal-text <%= !current ? 'is-active' : '' %>">
+          ALL（<%= (typeof totalCount !== "undefined" ? totalCount : (filteredWorks || []).length) %>）
+        </a>
+
+        <% (tags || []).forEach(tag => { %>
+          <a
+            href="/work?tag=<%= encodeURIComponent(tag) %>"
+            class="w2-pill reveal-text <%= current === tag ? 'is-active' : '' %>"
+          >
+            <%= tag %>（<%= (tagCounts && tagCounts[tag]) ? tagCounts[tag] : 0 %>）
+          </a>
+        <% }) %>
+      </nav>
+    </section>
+
+    <!-- ===== works list ===== -->
+    <section class="w2-list">
+      <div class="w2-grid">
+        <% (filteredWorks || []).forEach((w) => {
+             const imgs = Array.isArray(w.images) ? w.images : [];
+             const heroImg = (imgs[0] || w.thumbnailPath || "");
+             const tagStr = Array.isArray(w.tags) ? w.tags.join(", ") : (w.tag || "");
+        %>
+
+          <button
+            type="button"
+            class="w2-card reveal-card js-workOpen"
+            data-title="<%= w.title || '' %>"
+            data-subtitle="<%= w.subtitle || '' %>"
+            data-desc="<%= w.description || '' %>"
+            data-tag="<%= tagStr %>"
+            data-tools="<%= w.tools || '' %>"
+            data-date="<%= w.date || '' %>"
+            data-link="<%= w.linkUrl || w.link || '' %>"
+            data-img="<%= heroImg %>"
+            data-images='<%- JSON.stringify(imgs) %>'
+          >
+            <div class="w2-thumb reveal-img">
+              <img src="<%= w.thumbnailPath || heroImg %>" alt="<%= w.title || '' %>">
+            </div>
+
+            <div class="w2-meta">
+              <p class="w2-card-title reveal-text"><%= w.title || '' %></p>
+              <p class="w2-card-sub reveal-text"><%= w.subtitle || '' %></p>
+            </div>
+          </button>
+
+        <% }) %>
+      </div>
+    </section>
+
+  </div>
+
+</section>

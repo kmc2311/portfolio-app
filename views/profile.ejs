@@ -1,23 +1,114 @@
-<section class="section profile">
-  <div class="section-head">
-    <h2 class="section-title">PROFILE</h2>
-    <p class="section-sub">自己紹介</p>
-  </div>
+<section class="profile-page">
+  <!-- HERO -->
+  <header class="p-hero">
+    <div class="p-hero-bg" aria-hidden="true"></div>
 
-  <div class="profile-grid">
-    <!-- 写真 -->
-    <div class="profile-card profile-photo">
-      <div class="photo-placeholder">PHOTO</div>
+    <div class="p-hero-inner">
+      <div class="p-hero-left">
+
+        <!-- ★WORKSと同じ “大きい黒見出し” -->
+        <p class="w2-kicker reveal-text">about me</p>
+        <h1 class="w2-title reveal-text">PROFILE</h1>
+        <div class="w2-barcode reveal-logo" aria-hidden="true"></div>
+
+        <!-- ★既存のプロフィール本文（そのまま） -->
+        <h2 class="p-title" style="margin-top:16px;">
+          Kanaya <span class="p-title-accent">Kisaki</span>
+        </h2>
+
+        <p class="p-lead">
+          そこらへんの学生。<br />
+          『カッコイイ』も『かわいい』もそれなりに愛している。それなりに。
+        </p>
+
+        <div class="p-hero-cta">
+          <a class="p-chip" href="/work">VIEW WORK</a>
+          <a class="p-chip is-ghost" href="/contact">CONTACT</a>
+        </div>
+
+        <dl class="p-stats">
+          <div class="p-stat">
+            <dd>FOCUS</dd>
+            <br>
+            <dt>Illust × Code × Made</dt>
+          </div>
+          <div class="p-stat">
+            <dd>TOOLS</dd>
+            <br>
+            <dt>ibisPaint/ Figma / HTML / CSS / JS / Unity / Adobe</dt>
+          </div>
+          <div class="p-stat">
+            <dd>LIKE</dd>
+            <br>
+            <dt>retro game / robot anime</dt>
+          </div>
+        </dl>
+      </div>
+
+      <div class="p-hero-right">
+        <!-- 画像を入れるなら: img タグに差し替え -->
+        <div class="p-portrait" role="img" aria-label="portrait placeholder">
+          <div class="p-portrait-inner">
+            <div class="p-portrait-mark">K</div>
+            <p class="p-portrait-sub">PORTRAIT</p>
+          </div>
+        </div>
+
+        <div class="p-social">
+          <a class="p-social-link" href="#" target="_blank" rel="noreferrer">X</a>
+          <a class="p-social-link" href="#" target="_blank" rel="noreferrer">Instagram</a>
+          <a class="p-social-link" href="#" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
     </div>
+  </header>
 
-    <!-- 情報 -->
-    <div class="profile-card profile-info">
-      <h3 class="profile-name">Your Name</h3>
-      <p class="profile-role">Web / App Developer</p>
+  <!-- BODY -->
+  <div class="p-wrap">
+    <div class="p-grid">
+      <!-- ABOUT -->
+      <section class="p-card p-about">
+        <div class="p-card-head">
+          <h2 class="p-card-title">ABOUT</h2>
+          <p class="p-card-sub">自己紹介</p>
+        </div>
 
-      <p class="profile-text">
-        ここにプロフィール文を書いていきます。
-      </p>
+        <div class="p-about-body">
+          <p>
+            カッコいいもの大好き！かわいいものも大好き！<br>
+            『好き』のためならなんだって作ります。<br>
+            ゲーム作るためにイラスト、CG、プログラミング全部触ったのである程度形にする力はあると思います。<br>
+            このページではその過程で生まれたものに加え、造形なども載せています。
+          </p>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="p-card p-skill">
+        <div class="p-card-head">
+          <h2 class="p-card-title">SKILLS</h2>
+          <p class="p-card-sub">できること</p>
+        </div>
+
+        <ul class="p-list">
+          <li>それっぽいイラスト</li>
+          <li>HTML / CSS / JS 実装</li>
+          <li>それっぽい道具造形</li>
+        </ul>
+      </section>
+
+      <!-- LINKS -->
+      <section class="p-card p-links">
+        <div class="p-card-head">
+          <h2 class="p-card-title">LINKS</h2>
+          <p class="p-card-sub">外部</p>
+        </div>
+
+        <div class="p-link-list">
+          <a class="p-link-item" href="/work">WORK</a>
+          <a class="p-link-item" href="/contact">CONTACT</a>
+        </div>
+      </section>
     </div>
   </div>
 </section>

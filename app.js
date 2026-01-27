@@ -1,59 +1,64 @@
-// app.js
-// アプリ全体の設定とルーティングを管理するメインファイル
+require("dotenv").config();
 
-const createError = require("http-errors");
 const express = require("express");
 const path = require("path");
-
-const indexRouter = require("./routes/index");
-const pagesRouter = require("./routes/pages");
-
-const app = express();
+const cookieParser = require("cookie-parser");
+const logger = require("morgan");
+const session = require("express-session");
 const expressLayouts = require("express-ejs-layouts");
 
-app.use(expressLayouts);
-app.set("layout", "layout"); // views/layout.ejs を使う
+const indexRouter = require("./routes/index");      // turn1file2 相当
+const pagesRouter = require("./routes/pages");      // turn1file3 相当
+const adminRouter = require("./routes/adminRouter");// turn1file0 相当
+const editRouter = require("./routes/editRouter");  // turn1file1 相当
+const workRouter = require("./routes/workRouter");  // turn1file4 相当
+const contactRouter = require("./routes/contactRouter");
 
+const app = express();
 
-/* ===== view engine setup ===== */
-// EJS をテンプレートエンジンとして使用
+/* ========= View Engine ========= */
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
-/* ===== middleware ===== */
-// フォーム送信されたデータを受け取れるようにする
+app.use(expressLayouts);
+app.set("layout", "layout");
+
+/* ========= Middlewares ========= */
+app.use(logger("dev"));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
 
-// public フォルダ配下を静的ファイルとして使う
-// css / js / images はここから配信される
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "portfolio-secret-change-me",
+    resave: false,
+    saveUninitialized: false,
+  })
+);
+
+/* ========= Static ========= */
 app.use(express.static(path.join(__dirname, "public")));
 
-/* ===== routing ===== */
-// トップページ
+/* ========= Routes ========= */
 app.use("/", indexRouter);
-app.use("/", pagesRouter);
+app.use("/", pagesRouter);       // /work /profile /contact /edit (※/editは後でeditRouterで上書き推奨)
+app.use("/admin", adminRouter);  // /admin/login
+app.use("/edit", editRouter);    // GET /edit （ログイン必須）  :contentReference[oaicite:1]{index=1}
+app.use("/work", workRouter);    // POST /work（ログイン必須＋画像アップロード） :contentReference[oaicite:2]{index=2}
+app.use("/contact", contactRouter);
 
-/* ===== error handling ===== */
-// 存在しないURLにアクセスした場合
-app.use(function (req, res, next) {
-  next(createError(404));
-});
-
-// エラーハンドラ
-app.use(function (err, req, res, next) {
-  res.status(err.status || 500);
+/* ========= 404 ========= */
+app.use((req, res) => {
+  res.status(404);
   res.render("error", {
-    message: err.message,
-    error: req.app.get("env") === "development" ? err : {},
+    message: "ページが見つかりませんでした（404）",
+    error: { status: 404, stack: "" },
   });
 });
 
-module.exports = app;
-
-const PORT = 3000;
-
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+/* ========= Server Start (bin/www が無いのでここで listen) ========= */
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port}`);
 });
-

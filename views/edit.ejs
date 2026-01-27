@@ -1,0 +1,140 @@
+<section class="edit-page">
+
+  <!-- ===== HERO ===== -->
+  <header class="e-hero">
+    <div class="e-hero-bg" aria-hidden="true"></div>
+
+    <div class="e-hero-inner">
+
+      <div>
+        <p class="w2-kicker reveal-text">admin</p>
+        <h1 class="w2-title reveal-text">EDIT</h1>
+        <div class="w2-barcode reveal-logo" aria-hidden="true"></div>
+
+        <p class="e-lead" style="margin-top:16px;">
+          作品情報を入力してWORKページに反映します。<br/>
+          画像はアップロード形式です（サーバーに保存）。
+        </p>
+      </div>
+
+      <div class="e-help">
+        <p class="e-help-title">Tips</p>
+        <ul class="e-help-list">
+          <li>画像は 5MB 以内推奨</li>
+          <li>リンクは作品ページ / SNS / GitHubなど</li>
+          <li>タグは必須（造形 / イラスト / その他）</li>
+        </ul>
+      </div>
+
+      <form action="/admin/logout" method="POST" class="edit-logout">
+        <button type="submit" class="edit-logout-btn">
+          LOGOUT
+        </button>
+      </form>
+
+    </div>
+  </header>
+
+  <!-- ===== FORM ===== -->
+  <div class="e-wrap">
+    <form
+      class="e-form"
+      method="POST"
+      enctype="multipart/form-data"
+      action="<%= (typeof action !== 'undefined' && action) ? action : '/work' %>"
+    >
+
+      <% if (typeof work !== "undefined" && work && work.id) { %>
+        <input type="hidden" name="id" value="<%= work.id %>">
+      <% } %>
+
+      <!-- ===== BASIC ===== -->
+      <section class="e-card">
+        <div class="e-card-head">
+          <h2 class="e-card-title">BASIC</h2>
+          <p class="e-card-sub">基本情報</p>
+        </div>
+
+        <div class="e-fields">
+          <label class="e-field">
+            <span>タイトル</span>
+            <input name="title" type="text" value="<%= work?.title || '' %>" required>
+          </label>
+
+          <label class="e-field">
+            <span>サブタイトル（任意）</span>
+            <input name="subtitle" type="text" value="<%= work?.subtitle || '' %>">
+          </label>
+
+          <label class="e-field">
+            <span>タグ</span>
+            <select name="tag" required>
+              <option value="">選択してください</option>
+              <option value="造形" <%= work?.tag === '造形' ? 'selected' : '' %>>造形</option>
+              <option value="イラスト" <%= work?.tag === 'イラスト' ? 'selected' : '' %>>イラスト</option>
+              <option value="その他" <%= work?.tag === 'その他' ? 'selected' : '' %>>その他</option>
+            </select>
+          </label>
+
+          <label class="e-field">
+            <span>説明</span>
+            <textarea name="description" rows="6"><%= work?.description || '' %></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- ===== META ===== -->
+      <section class="e-card">
+        <div class="e-card-head">
+          <h2 class="e-card-title">META</h2>
+          <p class="e-card-sub">任意</p>
+        </div>
+
+        <div class="e-fields">
+          <label class="e-field">
+            <span>制作日（例：2026-01）</span>
+            <input name="date" type="text" value="<%= work?.date || '' %>">
+          </label>
+
+          <label class="e-field">
+            <span>使用ツール（例：Blender / AfterEffects）</span>
+            <input name="tools" type="text" value="<%= work?.tools || '' %>">
+          </label>
+
+          <label class="e-field">
+            <span>リンクURL</span>
+            <input name="linkUrl" type="url" value="<%= work?.linkUrl || '' %>">
+          </label>
+        </div>
+      </section>
+
+      <!-- ===== MEDIA ===== -->
+      <section class="e-card">
+        <div class="e-card-head">
+          <h2 class="e-card-title">MEDIA</h2>
+          <p class="e-card-sub">画像</p>
+        </div>
+
+        <div class="e-fields">
+          <label class="e-field">
+            <span>画像アップロード</span>
+            <input name="image" type="file" accept="image/*">
+          </label>
+
+          <% if (work && work.thumbnailPath) { %>
+            <p class="e-mini">現在の画像：<%= work.thumbnailPath %></p>
+          <% } %>
+        </div>
+      </section>
+
+      <!-- ===== ACTIONS ===== -->
+      <div class="e-actions">
+        <a class="e-btn is-ghost" href="/work">BACK</a>
+        <button class="e-btn" type="submit">
+          <%= work?.id ? 'UPDATE' : 'CREATE' %>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</section>

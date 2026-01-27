@@ -1,0 +1,39 @@
+<section class="edit-page">
+  <header class="e-hero">
+    <div class="e-hero-bg" aria-hidden="true"></div>
+    <div class="e-hero-inner">
+      <div>
+        <p class="e-kicker">ADMIN</p>
+        <h1 class="e-title">Access <span class="e-accent">Gate</span></h1>
+        <p class="e-lead">編集ページに入るにはパスワードが必要です。</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="e-wrap">
+    <form class="e-form" method="POST" action="/admin/login">
+      <section class="e-card">
+        <div class="e-card-head">
+          <h2 class="e-card-title">PASSWORD</h2>
+          <p class="e-card-sub">本人確認</p>
+        </div>
+
+        <% if (error) { %>
+          <p style="opacity:.9; color: var(--accent-2); font-weight:900; letter-spacing:1px;"><%= error %></p>
+        <% } %>
+
+        <div class="e-grid">
+          <div class="e-field e-span2">
+            <label class="e-label" for="password">PASSWORD</label>
+            <input class="e-input" id="password" name="password" type="password" required placeholder="Enter password">
+          </div>
+        </div>
+      </section>
+
+      <div class="e-actions">
+        <a class="e-btn e-btn-ghost" href="/">BACK</a>
+        <button class="e-btn" type="submit">ENTER</button>
+      </div>
+    </form>
+  </div>
+</section>
