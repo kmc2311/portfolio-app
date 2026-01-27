@@ -50,7 +50,7 @@
       <div class="w2-grid">
         <% (filteredWorks || []).forEach((w) => {
              const imgs = Array.isArray(w.images) ? w.images : [];
-             const heroImg = (imgs[0] || w.thumbnailPath || "");
+             const heroImg = (imgs[0] || w.thumbnailUrl || w.thumbnailPath || "");
              const tagStr = Array.isArray(w.tags) ? w.tags.join(", ") : (w.tag || "");
         %>
 
@@ -68,7 +68,7 @@
             data-images='<%- JSON.stringify(imgs) %>'
           >
             <div class="w2-thumb reveal-img">
-              <img src="<%= w.thumbnailPath || heroImg %>" alt="<%= w.title || '' %>">
+              <img src="<%= w.thumbnailUrl || w.thumbnailPath %>" alt="<%= w.title %>">
             </div>
 
             <div class="w2-meta">
